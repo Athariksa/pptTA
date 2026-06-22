@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sidang Tugas Akhir — Efektivitas Calcium Looping pada Batu Kapur Indonesia</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+
+<!-- KaTeX (render persamaan matematika) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+<!-- Chart.js (visualisasi data) -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="bg-decor">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="grain"></div>
+</div>
+
+<div class="progress-track" id="progressTrack"></div>
+
+<div class="top-bar">
+  <div class="brand"><span class="dot"></span><span>CALCIUM&nbsp;LOOPING&nbsp;·&nbsp;FTMD&nbsp;ITB&nbsp;·&nbsp;2026</span></div>
+  <div class="section-badge" id="sectionBadge">—</div>
+</div>
+
+<div class="deck">
+
+<!-- ============================================================ -->
+<!-- 1. COVER -->
+<!-- ============================================================ -->
+<section class="slide cover" data-section="Sampul" data-title="Halaman Judul">
+  <div class="ring"></div>
+  <div class="slide-inner center">
+    <div class="logo-row">
+      <figure class="fig-frame">
+        <div class="fig-img-wrap">
+          <img src="assets/images/logo-itb.png" alt="Logo ITB" onerror="imgFallback(this)">
+          <div class="fig-placeholder"><span class="ico">🐘</span></div>
+        </div>
+      </figure>
+    </div>
+    <div class="kicker">Sidang / Seminar Hasil Tugas Sarjana</div>
+    <h1>Studi Efektivitas Keterulangan Siklus <i>Calcium Looping</i> terhadap Penyerapan CO₂ pada Berbagai Sumber Batu Kapur di Indonesia</h1>
+    <div class="cover-sub">Program Studi Sarjana Teknik Mesin &mdash; Fakultas Teknik Mesin dan Dirgantara &mdash; <i>Institut Teknologi Bandung</i></div>
+    <div class="author-row">
+      <figure class="fig-frame photo-frame">
+        <div class="fig-img-wrap">
+          <img src="assets/images/foto.png" alt="Foto Penulis" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">🧑‍🔬</span><span class="ph-text">Foto:</span><code>foto.png</code></div>
+        </div>
+        <figcaption><strong>Fawwaz Athar Suandhito</strong></figcaption>
+      </figure>
+      <div class="author-card">
+        <div class="name">Fawwaz Athar Suandhito</div>
+        <div class="nim">NIM 13122087</div>
+        <div class="prog">Program Studi Sarjana Teknik Mesin</div>
+      </div>
+    </div>
+    <div class="pembimbing">Pembimbing Utama: <b>Prof. Dr. Ir. Prihadi Setyo Darmanto</b></div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 2. AGENDA -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Agenda" data-title="Agenda Presentasi">
+  <div class="slide-inner">
+    <div class="eyebrow">Daftar Isi</div>
+    <h2 class="title">Agenda Presentasi</h2>
+    <p class="subtitle">Struktur pemaparan disusun mengikuti alur laporan Tugas Sarjana, dari latar belakang konseptual hingga rekomendasi penelitian lanjutan, dilengkapi visualisasi data eksperimen asli pada setiap tahapan.</p>
+    <div class="grid grid-3 mt-16">
+      <div class="card"><div class="tag">01</div><h3 class="mt-8">Pendahuluan</h3><p>Latar belakang, identifikasi masalah, tujuan, manfaat, dan batasan penelitian.</p></div>
+      <div class="card"><div class="tag blue">02</div><h3 class="mt-8">Tinjauan Pustaka</h3><p>Prinsip Calcium Looping, kalsinasi-karbonasi, fluidisasi, dan karakterisasi material.</p></div>
+      <div class="card"><div class="tag amber">03</div><h3 class="mt-8">Metodologi</h3><p>Persiapan sampel, konfigurasi alat uji reaktor fluidized bed, prosedur siklus.</p></div>
+      <div class="card"><div class="tag rose">04</div><h3 class="mt-8">Hasil &amp; Pembahasan</h3><p>Data 10 siklus, XRD, SEM, EDS pada 6 sumber batu kapur Indonesia.</p></div>
+      <div class="card"><div class="tag">05</div><h3 class="mt-8">Kesimpulan</h3><p>Sintesis temuan utama terhadap tujuan penelitian.</p></div>
+      <div class="card"><div class="tag violet">06</div><h3 class="mt-8">Saran</h3><p>Rekomendasi metodologis untuk penelitian lanjutan.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 3. LATAR BELAKANG 1 -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab I" data-title="Latar Belakang — Emisi Industri Semen">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab I &middot; Pendahuluan</div>
+    <h2 class="title">Industri Semen: Kontributor Besar Emisi CO₂</h2>
+    <div class="grid grid-2 mt-16">
+      <div class="flex col gap-16">
+        <p class="subtitle">Industri semen menyumbang sekitar <b style="color:#fff">7–8% emisi CO₂ global</b>, berasal dari pembakaran bahan bakar fosil <i>dan</i> dekomposisi kimia batu kapur (kalsinasi) — sehingga tergolong sektor yang sangat sulit didekarbonisasi karena emisinya berasal dari reaksi kimia fundamental, bukan sekadar pembakaran energi (Habert dkk., 2010).</p>
+        <ul class="bullet">
+          <li>Kalsinasi CaCO₃ → CaO + CO₂ pada <i>precalciner</i> &amp; <i>kiln</i> adalah sumber emisi terbesar dalam rantai produksi semen.</li>
+          <li>Kebutuhan semen Indonesia terus meningkat seiring pembangunan infrastruktur → emisi CO₂ ikut meningkat signifikan (Junianto dkk., 2023).</li>
+          <li>Teknologi CCS berbasis amina: efektif namun biaya tinggi &amp; <i>energy penalty</i> besar (Mantripragada dkk., 2014).</li>
+        </ul>
+        <div class="grid grid-3 mt-8">
+          <div class="stat bad"><div class="num"><span data-count="7" data-decimals="0">0</span>–<span data-count="8" data-decimals="0">0</span><small>%</small></div><div class="label">kontribusi emisi CO₂ global</div></div>
+          <div class="stat"><div class="num"><span data-count="836" data-decimals="0">0</span><small> kg</small></div><div class="label">CO₂ / ton clinker (precalciner+kiln)</div></div>
+          <div class="stat good"><div class="num"><span data-count="60" data-decimals="0">0</span><small>%</small></div><div class="label">emisi dari kalsinasi batu kapur</div></div>
+        </div>
+      </div>
+      <figure class="fig-frame lg">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-1.1.png" alt="Gambar 1.1" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">📊</span><span class="ph-text">Letakkan file gambar di:</span><code>assets/images/gambar-1.1.png</code></div>
+          <span class="zoom-hint">🔍 Klik untuk perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 1.1</strong> Kontribusi emisi CO₂ pada setiap alur proses produksi semen <span>(Hills dkk., 2016)</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 4. LATAR BELAKANG 2 — CCS & CaL -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab I" data-title="Latar Belakang — Calcium Looping">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab I &middot; Pendahuluan</div>
+    <h2 class="title"><i>Calcium Looping</i> (CaL): Solusi CCS Berbasis Batu Kapur</h2>
+    <div class="grid grid-2-rev mt-16">
+      <figure class="fig-frame lg">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-1.2.png" alt="Gambar 1.2" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">🔁</span><span class="ph-text">Letakkan file gambar di:</span><code>assets/images/gambar-1.2.png</code></div>
+          <span class="zoom-hint">🔍 Klik untuk perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 1.2</strong> Skema proses Calcium Looping untuk Post-Combustion CO₂ Capture <span>(Mantripragada dkk., 2014)</span></figcaption>
+      </figure>
+      <div class="flex col gap-16">
+        <p class="subtitle">CaL memanfaatkan reaksi <b style="color:#fff">reversibel CaO–CO₂</b> dengan sorben berbasis batu kapur: murah, berlimpah, ramah lingkungan, dan dapat diintegrasikan langsung dengan proses semen — menangkap CO₂ dari kiln &amp; kalsiner sekaligus menghasilkan sorben yang masih bernilai sebagai bahan baku klinker.</p>
+        <div class="reaction">
+          <span class="chem">CaO(s)</span><span>+</span><span class="chem">CO₂(g)</span>
+          <span class="arrow">⇌</span>
+          <span class="chem">CaCO₃(s)</span>
+        </div>
+        <ul class="bullet">
+          <li>Karbonator (600–700 °C): CaO menangkap CO₂ dari gas buang.</li>
+          <li>Kalsiner (&gt;850 °C): CaCO₃ diregenerasi kembali menjadi CaO + CO₂ murni.</li>
+          <li>Sorben bekas (<i>purge</i>) masih bernilai sebagai bahan baku klinker semen — keunggulan dibanding CCS amina yang menghasilkan limbah kimia.</li>
+        </ul>
+        <div class="insight">
+          <span class="ic">⚠️</span>
+          <div class="body"><b class="lead">Tantangan Utama</b><p>Kapasitas serap CaO terdegradasi akibat <i>sintering</i> — riset terdahulu umumnya hanya menguji hingga 5 siklus.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 5. LATAR BELAKANG 3 — GAP & URGENSI -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab I" data-title="Gap Penelitian">
+  <div class="slide-inner center" style="text-align:center">
+    <div class="eyebrow">Bab I &middot; Pendahuluan</div>
+    <h2 class="title">Gap Penelitian yang Diisi</h2>
+    <p class="subtitle" style="margin:10px auto">Belum ada pemetaan jelas perilaku penurunan efektivitas CaL pada jumlah siklus lebih tinggi, khususnya untuk batu kapur sumber Indonesia yang karakteristik mineraloginya beragam antar lokasi tambang.</p>
+    <div class="grid grid-3 mt-24">
+      <div class="card"><h3>📉 Studi Terdahulu</h3><p>Umumnya hanya mengevaluasi kinerja sorben hingga <b style="color:#fff">5 siklus</b>, dengan satu atau dua sumber batu kapur saja.</p></div>
+      <div class="card" style="border:1px solid rgba(245,185,66,.4)"><h3>🎯 Penelitian Ini</h3><p>Menguji <b style="color:var(--accent2)">10 siklus</b> kalsinasi-karbonasi pada <b style="color:var(--accent2)">6 sumber</b> batu kapur Indonesia secara eksperimental &amp; multi-karakterisasi.</p></div>
+      <div class="card"><h3>🏭 Dampak</h3><p>Memberi gambaran awal <b style="color:#fff">kelayakan skala industri</b> &amp; batas optimum siklus untuk pemilihan bahan baku sorben.</p></div>
+    </div>
+    <div class="pill-list mt-24" style="justify-content:center">
+      <span class="tag">Citeureup</span><span class="tag">Tuban</span><span class="tag amber">Bayah</span>
+      <span class="tag">Padang</span><span class="tag">Cilacap</span><span class="tag">Narogong</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 6. IDENTIFIKASI MASALAH -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab I" data-title="Identifikasi Masalah">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab I &middot; Pendahuluan</div>
+    <h2 class="title">Identifikasi Masalah</h2>
+    <p class="subtitle">Tiga pertanyaan inti berikut menjadi landasan perumusan tujuan dan rancangan eksperimen penelitian ini.</p>
+    <ul class="bullet num mt-12" style="font-size:1.03rem; max-width:900px">
+      <li>Bagaimana efektivitas penyerapan CO₂ pada batu kapur berubah ketika dijalankan berulang dalam beberapa siklus calcium looping?</li>
+      <li>Bagaimana perbedaan karakteristik batu kapur dari berbagai sumber di Indonesia memengaruhi kinerja keterulangan siklus dan laju penurunan kapasitas penyerapan CO₂?</li>
+      <li>Bagaimana hasil pengujian hingga sepuluh siklus dapat menjadi gambaran awal batas keterulangan siklus yang masih efektif untuk masing-masing sampel batu kapur?</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 7. TUJUAN -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab I" data-title="Tujuan Penelitian">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab I &middot; Pendahuluan</div>
+    <h2 class="title">Tujuan Penelitian</h2>
+    <p class="subtitle">Tiga tujuan berikut dirancang untuk menjawab masing-masing identifikasi masalah secara langsung.</p>
+    <div class="grid grid-3 mt-16">
+      <div class="card"><h3>🧪 01 — Analisis Efektivitas</h3><p>Menganalisis efektivitas penyerapan CO₂ oleh CaO dari berbagai sumber batu kapur Indonesia ketika digunakan berulang hingga 10 siklus CaL.</p></div>
+      <div class="card"><h3>🔬 02 — Evaluasi Pengaruh Karakteristik</h3><p>Mengevaluasi pengaruh variasi karakteristik batu kapur terhadap kinerja keterulangan siklus &amp; laju penurunan kapasitas penyerapan CO₂.</p></div>
+      <div class="card"><h3>📐 03 — Batas Keterulangan</h3><p>Menentukan gambaran awal batas keterulangan siklus yang masih efektif berdasarkan hasil pengujian untuk setiap sampel.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 8. MANFAAT -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab I" data-title="Manfaat Penelitian">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab I &middot; Pendahuluan</div>
+    <h2 class="title">Manfaat Penelitian</h2>
+    <ul class="bullet mt-20" style="max-width:900px; font-size:1.02rem">
+      <li><b style="color:#fff">Akademis</b> — memberikan pemahaman mengenai perubahan efektivitas penyerapan CO₂ pada penggunaan berulang hingga 10 siklus sebagai dasar evaluasi kinerja sorben CaO.</li>
+      <li><b style="color:#fff">Komparatif</b> — menyediakan informasi perbandingan kinerja batu kapur antar sumber di Indonesia sebagai rujukan awal industri dalam memilih bahan baku sorben dengan stabilitas siklus terbaik.</li>
+      <li><b style="color:#fff">Industrial</b> — mendukung pengembangan teknologi CCS berbasis CaO dengan gambaran awal mengenai batas keterulangan siklus yang masih efektif sebelum penggantian sorben (<i>make-up</i>) diperlukan.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 9. BATASAN MASALAH -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab I" data-title="Batasan Masalah">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab I &middot; Pendahuluan</div>
+    <h2 class="title">Batasan Masalah</h2>
+    <div class="grid grid-3 mt-16">
+      <div class="stat"><div class="num"><span data-count="10" data-decimals="0">0</span><small>×</small></div><div class="label">siklus kalsinasi-karbonasi per sampel</div></div>
+      <div class="stat"><div class="num"><span data-count="6" data-decimals="0">0</span></div><div class="label">sumber batu kapur Indonesia</div></div>
+      <div class="stat"><div class="num"><span data-count="187.5" data-decimals="1">0</span><small> µm</small></div><div class="label">ukuran rata-rata partikel</div></div>
+    </div>
+    <ul class="bullet mt-20" style="max-width:920px">
+      <li>Penelitian sepenuhnya laboratorium — tanpa pemodelan numerik atau perhitungan skala industri.</li>
+      <li>Karakterisasi material menggunakan XRD dan SEM-EDS dilakukan sebelum proses kalsinasi-karbonasi untuk mengetahui komposisi mineral utama.</li>
+      <li>Fokus penelitian hanya pada keterulangan penyerapan CO₂ oleh sorben CaO — tidak menganalisis konsumsi energi, efisiensi panas, atau aspek rekayasa proses lainnya.</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- 10. TINJAUAN PUSTAKA — PROSES SEMEN -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab II" data-title="Proses Produksi Semen">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab II &middot; Tinjauan Pustaka</div>
+    <h2 class="title">Proses Produksi Semen &amp; Sumber Emisi</h2>
+    <div class="grid grid-2 mt-12">
+      <figure class="fig-frame lg">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-2.1.png" alt="Gambar 2.1" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">🏭</span><span class="ph-text">Letakkan file gambar di:</span><code>assets/images/gambar-2.1.png</code></div>
+          <span class="zoom-hint">🔍 Klik untuk perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 2.1</strong> Alur proses produksi semen <span>(U.S. DOE, 2023)</span></figcaption>
+      </figure>
+      <figure class="fig-frame lg">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-2.2.png" alt="Gambar 2.2" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">🧱</span><span class="ph-text">Letakkan file gambar di:</span><code>assets/images/gambar-2.2.png</code></div>
+          <span class="zoom-hint">🔍 Klik untuk perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 2.2</strong> Sumber utama emisi CO₂ pada produksi semen <span>(Habert dkk., 2023)</span></figcaption>
+      </figure>
+    </div>
+    <p class="subtitle mt-8">Batu kapur diekstraksi dari <i>quarry</i>, digiling di <i>raw mill</i>, lalu dipanaskan di <i>preheater/precalciner</i> (800–900 °C) tempat kalsinasi mulai berlangsung, sebelum memasuki <i>kiln</i> (1.430–1.650 °C) untuk pembentukan klinker. Tahap pemanasan inilah sumber emisi CO₂ terbesar — sekaligus titik integrasi paling potensial untuk teknologi <i>Calcium Looping</i>.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 11. PRINSIP DASAR CaL -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab II" data-title="Prinsip Dasar Siklus Kalsium">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab II &middot; Tinjauan Pustaka</div>
+    <h2 class="title">Prinsip Dasar Siklus Kalsium</h2>
+    <div class="grid grid-2 mt-12">
+      <div class="flex col gap-16">
+        <div class="reaction">
+          <span class="chem">CaO(s)</span><span>+</span><span class="chem">CO₂(g)</span>
+          <span class="arrow">⇌</span>
+          <span class="chem">CaCO₃(s)</span>
+        </div>
+        <p class="subtitle">Reaksi dikendalikan oleh <b style="color:#fff">temperatur</b> &amp; <b style="color:#fff">tekanan parsial CO₂</b>. Pada temperatur menengah, kesetimbangan condong ke pembentukan CaCO₃; pada temperatur tinggi, bergeser ke pembentukan CaO — prinsip inilah yang membedakan zona kerja karbonator dan kalsiner.</p>
+        <div class="eq-box">
+          <span class="eq-tag">2.1</span>
+          <span class="eq-body">$$\ln P_{CO_2,eq} = A - \dfrac{B}{T}$$</span>
+        </div>
+        <p class="eq-note"><b>P<sub>CO2,eq</sub></b>: tekanan parsial CO₂ kesetimbangan (bar) &middot; <b>T</b>: temperatur absolut (K) &middot; konstanta <b>A,B</b> ditentukan empiris dari diagram kesetimbangan CaO–CaCO₃ (Sivalingam, 2013).</p>
+      </div>
+      <figure class="fig-frame lg">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-2.3.png" alt="Gambar 2.3" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">🔄</span><span class="ph-text">Letakkan file gambar di:</span><code>assets/images/gambar-2.3.png</code></div>
+          <span class="zoom-hint">🔍 Klik untuk perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 2.3</strong> Diagram blok siklus kalsium untuk post-combustion <span>(Sivalingam, 2013)</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 12. TAHAP KALSINASI -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab II" data-title="Tahap Kalsinasi">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab II &middot; Tinjauan Pustaka</div>
+    <h2 class="title">Tahap Kalsinasi (Endotermik)</h2>
+    <div class="grid grid-2 mt-12">
+      <div class="flex col gap-14">
+        <div class="reaction">
+          <span class="chem">CaCO₃(s)</span><span class="arrow">→</span><span class="chem">CaO(s)</span><span>+</span><span class="chem">CO₂(g)</span>
+          <span class="dh">ΔH° &gt; 0</span>
+        </div>
+        <p class="subtitle">Berlangsung pada <b style="color:#fff">850–950 °C</b>, 1 bar, di dalam rotary kiln / CFB calciner (Blamey dkk., 2016). Konversi dihitung dari perubahan massa sampel sebelum &amp; sesudah pemanasan:</p>
+        <div class="eq-box">
+          <span class="eq-tag">2.3</span>
+          <span class="eq-body">$$X_1=\left(\dfrac{M_1-M_2}{M_{CO_2}}\right)\div\left(\dfrac{M_1}{M_{CaCO_3}}\right)\times100\%$$</span>
+        </div>
+        <p class="eq-note"><b>M₁, M₂</b>: massa awal &amp; akhir sampel (g) &middot; <b>M<sub>CO2</sub>, M<sub>CaCO3</sub></b>: massa molekul relatif (Li dkk., 2016)</p>
+      </div>
+      <figure class="fig-frame lg">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-2.4.png" alt="Gambar 2.4" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">📈</span><span class="ph-text">Letakkan file gambar di:</span><code>assets/images/gambar-2.4.png</code></div>
+          <span class="zoom-hint">🔍 Klik untuk perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 2.4</strong> Tekanan parsial CO₂ vs temperatur CaO/CaCO₃ <span>(Sivalingam, 2012)</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 13. TAHAP KARBONASI -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab II" data-title="Tahap Karbonasi">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab II &middot; Tinjauan Pustaka</div>
+    <h2 class="title">Tahap Karbonasi (Eksotermik)</h2>
+    <div class="grid grid-2 mt-12">
+      <div class="flex col gap-14">
+        <div class="reaction">
+          <span class="chem">CaO(s)</span><span>+</span><span class="chem">CO₂(g)</span><span class="arrow">→</span><span class="chem">CaCO₃(s)</span>
+          <span class="dh">ΔH° &lt; 0</span>
+        </div>
+        <p class="subtitle">Berlangsung pada <b style="color:#fff">600–700 °C</b>. Reaksi cepat di awal (kontrol kinetik, permukaan CaO masih terbuka), lalu melambat (kontrol difusi) saat lapisan produk CaCO₃ menebal dan menghambat CO₂ mencapai inti partikel.</p>
+        <div class="eq-box">
+          <span class="eq-tag">2.3′</span>
+          <span class="eq-body">$$X_2=\left(\dfrac{M_2-M_1}{M_{CO_2}}\right)\div\left(\dfrac{M_1}{M_{CaO}}\right)\times100\%$$</span>
+        </div>
+        <p class="eq-note">Konversi karbonasi <b>X₂</b> menentukan langsung daya serap CO₂ pada setiap siklus — parameter paling krusial dalam evaluasi kinerja sorben penelitian ini.</p>
+      </div>
+      <figure class="fig-frame lg">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-2.5.png" alt="Gambar 2.5" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">⏱️</span><span class="ph-text">Letakkan file gambar di:</span><code>assets/images/gambar-2.5.png</code></div>
+          <span class="zoom-hint">🔍 Klik untuk perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 2.5</strong> Skematik konversi sorben selama tahap karbonasi <span>(Erans dkk., 2016)</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 14. DEGRADASI SORBEN -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab II" data-title="Degradasi Sorben & Kapasitas Serap">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab II &middot; Tinjauan Pustaka</div>
+    <h2 class="title">Degradasi Sorben pada Siklus Berulang</h2>
+    <div class="grid grid-2 mt-12">
+      <div class="flex col gap-14">
+        <p class="subtitle">Degradasi disebabkan oleh <b style="color:#fff">sintering</b>, penyumbatan pori, abrasi, dan <i>fouling</i> abu (Blamey dkk., 2011). Model semi-empiris yang banyak digunakan untuk &gt;20 siklus:</p>
+        <div class="eq-box">
+          <span class="eq-tag">2.4</span>
+          <span class="eq-body">$$a_N=\left(\dfrac{1}{k(1-a_0)}+N\right)^{-1}+a_\infty$$</span>
+        </div>
+        <p class="eq-note"><b>a<sub>N</sub></b>: konversi maksimum siklus ke-N &middot; <b>a₀</b>: konversi awal &middot; <b>a<sub>∞</sub></b>: konversi residu &middot; <b>k</b>: konstanta laju degradasi (Erans dkk., 2016)</p>
+        <p class="subtitle">Penurunan terbesar terjadi pada <b style="color:var(--accent2)">5–10 siklus awal</b> sebelum mendekati nilai konversi residu yang relatif stabil — pola yang juga teramati pada eksperimen penelitian ini.</p>
+      </div>
+      <figure class="fig-frame lg">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-2.6.png" alt="Gambar 2.6" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">📉</span><span class="ph-text">Letakkan file gambar di:</span><code>assets/images/gambar-2.6.png</code></div>
+          <span class="zoom-hint">🔍 Klik untuk perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 2.6</strong> Kapasitas serap sorben CaO selama 50 siklus <span>(Blamey dkk., 2011)</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 15. FLUIDISASI -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab II" data-title="Prinsip Fluidisasi">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab II &middot; Tinjauan Pustaka</div>
+    <h2 class="title">Prinsip Fluidisasi pada Reaktor</h2>
+    <p class="subtitle">Reaktor diadaptasi menjadi konfigurasi vertikal <i>fluidized bed</i> agar aliran gas reaktan mampu mengangkat &amp; mengubah perilaku partikel batu kapur menjadi keadaan terfluidisasi, meningkatkan luas kontak gas–padatan dibanding reaktor <i>fixed bed</i>.</p>
+    <div class="grid grid-2 mt-10">
+      <figure class="fig-frame lg">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-2.7.png" alt="Gambar 2.7" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">⚗️</span><span class="ph-text">Letakkan file gambar di:</span><code>assets/images/gambar-2.7.png</code></div>
+          <span class="zoom-hint">🔍 Klik untuk perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 2.7</strong> Klasifikasi bubuk Geldart <span>(Yates &amp; Lettieri, 2014)</span></figcaption>
+      </figure>
+      <figure class="fig-frame lg">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-2.8.png" alt="Gambar 2.8" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">💨</span><span class="ph-text">Letakkan file gambar di:</span><code>assets/images/gambar-2.8.png</code></div>
+          <span class="zoom-hint">🔍 Klik untuk perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 2.8</strong> Pola aliran pada fluidized beds gas-solid <span>(Yates &amp; Lettieri, 2014)</span></figcaption>
+      </figure>
+    </div>
+    <div class="flex col gap-12 mt-12">
+      <div class="eq-box"><span class="eq-tag">2.8</span><span class="eq-body">$$Ar=\dfrac{\rho_g d_p^{3}(\rho_p-\rho_g)g}{\mu^{2}}$$</span></div>
+      <div class="eq-box"><span class="eq-tag">2.9</span><span class="eq-body">$$Ar = 1650\,Re_{p,mf} + 24{,}5\,Re_{p,mf}^{2}$$</span></div>
+    </div>
+    <p class="eq-note">Bilangan <b>Archimedes (Ar)</b> &amp; korelasi <b>Wen–Yu</b> digunakan untuk menentukan kecepatan minimum fluidisasi U<sub>mf</sub> pada reaktor, sebagai basis penetapan laju alir operasi 2×U<sub>mf</sub> pada Bab III.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 16. KARAKTERISASI XRD/SEM-EDS -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab II" data-title="Karakterisasi Material">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab II &middot; Tinjauan Pustaka</div>
+    <h2 class="title">Karakterisasi Material: XRD &amp; SEM-EDS</h2>
+    <div class="grid grid-2 mt-12">
+      <div class="flex col gap-14">
+        <div class="eq-box">
+          <span class="eq-tag">2.11</span>
+          <span class="eq-body">$$n\lambda = 2d\sin\theta$$</span>
+        </div>
+        <p class="eq-note">Hukum Bragg — <b>λ</b>: panjang gelombang sinar-X &middot; <b>d</b>: jarak antar bidang kristal &middot; <b>θ</b>: sudut difraksi (Ali dkk., 2022)</p>
+        <ul class="bullet">
+          <li><b style="color:#fff">XRD</b> — identifikasi fasa CaCO₃/CaO/Ca(OH)₂ &amp; tingkat kristalinitas sorben pada setiap tahapan siklus.</li>
+          <li><b style="color:#fff">SEM</b> — morfologi permukaan: pembentukan pori, sintering, pertumbuhan butir, aglomerasi partikel.</li>
+          <li><b style="color:#fff">EDS</b> — komposisi unsur (Ca, O, C) untuk memvalidasi pelepasan &amp; penangkapan CO₂ secara kuantitatif lokal.</li>
+        </ul>
+      </div>
+      <figure class="fig-frame lg">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-2.9.png" alt="Gambar 2.9" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">🔬</span><span class="ph-text">Letakkan file gambar di:</span><code>assets/images/gambar-2.9.png</code></div>
+          <span class="zoom-hint">🔍 Klik untuk perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 2.9</strong> Pola XRD (a) Amorphous (b) Crystalline material <span>(Ali dkk., 2022)</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- 17. METODOLOGI — DIAGRAM ALIR -->
+<!-- ============================================================ -->
+<section class="slide slide-flowchart" data-section="Bab III" data-title="Diagram Alir Penelitian">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab III &middot; Metodologi Penelitian</div>
+    <h2 class="title">Diagram Alir Rencana Penelitian</h2>
+    <div class="flow-layout mt-12">
+      <figure class="fig-frame lg">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-3.1.png" alt="Gambar 3.1" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">🗺️</span><span class="ph-text">Letakkan file gambar di:</span><code>assets/images/gambar-3.1.png</code></div>
+          <span class="zoom-hint">🔍 Klik untuk perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 3.1</strong> Diagram alir rencana penelitian</figcaption>
+      </figure>
+      <div class="flex col gap-12">
+        <p class="subtitle">Penelitian berjalan Januari–Juni, mulai dari studi literatur hingga penyusunan laporan, dengan tahap inti berupa <b style="color:#fff">pengulangan loop kalsinasi–karbonasi sebanyak 10 kali</b> untuk setiap dari 6 sampel.</p>
+        <ul class="bullet num">
+          <li>Studi literatur &amp; persiapan sampel batu kapur (6 sumber)</li>
+          <li>Karakterisasi material sebelum percobaan (XRD, SEM-EDS)</li>
+          <li>Penyetelan reaktor fluidized bed</li>
+          <li>Loop: kalsinasi → karbonasi → ulangi hingga 10 siklus</li>
+          <li>Analisis data per sampel &amp; perbandingan antar sampel</li>
+          <li>Karakterisasi material setelah percobaan</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 18. PERSIAPAN SAMPEL -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab III" data-title="Persiapan Sampel">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab III &middot; Metodologi Penelitian</div>
+    <h2 class="title">Persiapan Sampel Batu Kapur</h2>
+    <p class="subtitle">Setiap sampel dikumpulkan dalam kondisi <i>raw material</i>, disimpan dalam wadah tertutup untuk mencegah kontaminasi, kemudian diayak (<i>sieve test</i>) menggunakan mesh 120 selama 30 menit untuk memperoleh distribusi partikel &lt;250 µm.</p>
+    <div class="grid grid-2 mt-10">
+      <figure class="fig-frame lg">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-3.2.png" alt="Gambar 3.2" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">🪨</span><span class="ph-text">Letakkan file gambar di:</span><code>assets/images/gambar-3.2.png</code></div>
+          <span class="zoom-hint">🔍 Klik untuk perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 3.2</strong> Raw material batu kapur (6 sumber)</figcaption>
+      </figure>
+      <figure class="fig-frame lg">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-3.3.png" alt="Gambar 3.3" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">🌀</span><span class="ph-text">Letakkan file gambar di:</span><code>assets/images/gambar-3.3.png</code></div>
+          <span class="zoom-hint">🔍 Klik untuk perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 3.3</strong> Sieve shaker (mesh 120, &lt;250 µm)</figcaption>
+      </figure>
+    </div>
+    <div class="pill-list mt-12" style="justify-content:center">
+      <span class="tag">Bayah</span><span class="tag">Cilacap</span><span class="tag">Citeureup</span>
+      <span class="tag">Narogong</span><span class="tag">Padang</span><span class="tag">Tuban</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 19. KONFIGURASI ALAT — REAKTOR -->
+<!-- ============================================================ -->
+<section class="slide slide-reactor" data-section="Bab III" data-title="Konfigurasi Alat Uji">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab III &middot; Metodologi Penelitian</div>
+    <h2 class="title">Sistem Reaktor Fluidized Bed</h2>
+    <p class="subtitle">Reaktor MTI OTF-1200X dimodifikasi dari orientasi horizontal menjadi <b style="color:#fff">vertikal fluidized bed</b> agar gas reaktan dapat mengangkat partikel sorben, meningkatkan laju perpindahan panas &amp; massa dibanding reaktor fixed bed.</p>
+    <div class="reactor-layout mt-10">
+      <figure class="fig-frame lg">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-3.4.png" alt="Gambar 3.4" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">⚙️</span><span class="ph-text">Letakkan file gambar di:</span><code>assets/images/gambar-3.4.png</code></div>
+          <span class="zoom-hint">🔍 Klik untuk perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 3.4</strong> Skema reaktor untuk pengujian <span>(Prabowo, 2024)</span></figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Parameter Reaktor OTF-1200x</th><th>Nilai</th></tr></thead>
+          <tbody>
+            <tr><td>Daya</td><td>1200 W, 220 V</td></tr>
+            <tr><td>Temperatur maksimum</td><td>1200 °C</td></tr>
+            <tr><td>Laju pemanasan maksimum</td><td>30 °C/menit</td></tr>
+            <tr><td>Kontrol temperatur</td><td>PID</td></tr>
+            <tr><td>Material tabung</td><td>Kuarsa, Ø44 mm dalam</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="fig-frame reactor-tube">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-3.5.png" alt="Gambar 3.5" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">🧪</span><span class="ph-text">Letakkan file gambar di:</span><code>assets/images/gambar-3.5.png</code></div>
+          <span class="zoom-hint">🔍 Klik untuk perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 3.5</strong> Tabung reaktor kuarsa</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 20. SISTEM ALIRAN GAS & KALIBRASI -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab III" data-title="Sistem Aliran Gas">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab III &middot; Metodologi Penelitian</div>
+    <h2 class="title">Sistem Aliran Gas &amp; Kalibrasi Flowmeter</h2>
+    <p class="subtitle">Dua jenis gas digunakan: <b style="color:#fff">N₂</b> sebagai atmosfer inert (kalsinasi) dan <b style="color:#fff">CO₂</b> sebagai gas reaktan (karbonasi), masing-masing diatur via flowmeter Wiebrock yang dikalibrasi dengan kalibrator gelembung sabun untuk meminimalkan <i>drift</i> pengukuran.</p>
+    <div class="fig-grid cols-3 mt-12">
+      <figure class="fig-frame">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-3.6.png" alt="Gambar 3.6" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">🧿</span><code>gambar-3.6.png</code></div>
+          <span class="zoom-hint">🔍 Perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 3.6</strong> Quartz frits</figcaption>
+      </figure>
+      <figure class="fig-frame">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-3.7.png" alt="Gambar 3.7" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">🌬️</span><code>gambar-3.7.png</code></div>
+          <span class="zoom-hint">🔍 Perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 3.7</strong> Flowmeter Wiebrock</figcaption>
+      </figure>
+      <figure class="fig-frame">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-3.8.png" alt="Gambar 3.8" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">📏</span><code>gambar-3.8.png</code></div>
+          <span class="zoom-hint">🔍 Perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 3.8</strong> Peralatan kalibrasi flowmeter</figcaption>
+      </figure>
+    </div>
+    <div class="eq-box mt-12">
+      <span class="eq-tag">3.1</span>
+      <span class="eq-body">$$Q = 60 \times \dfrac{V}{t}$$</span>
+    </div>
+    <p class="eq-note">Kalibrasi gelembung sabun: <b>V</b> volume terlewati (mL), <b>t</b> waktu tempuh (detik) → laju aliran Q (mL/menit). Kalibrator memiliki ketidakpastian hanya ±2% dari volume tertandai.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 21. INSTRUMEN & SET-UP -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab III" data-title="Instrumen & Set-up Alat">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab III &middot; Metodologi Penelitian</div>
+    <h2 class="title">Instrumen Pengukuran &amp; Set-up Alat Uji</h2>
+    <p class="subtitle">Massa sampel diukur sebelum &amp; sesudah setiap tahap reaksi menggunakan timbangan digital presisi 0,001 g, untuk menjamin akurasi perhitungan konversi reaksi dan daya serap CO₂.</p>
+    <div class="fig-grid cols-3 mt-12">
+      <figure class="fig-frame">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-3.9.png" alt="Gambar 3.9" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">⚖️</span><code>gambar-3.9.png</code></div>
+          <span class="zoom-hint">🔍 Perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 3.9</strong> Timbangan digital (0,001 g)</figcaption>
+      </figure>
+      <figure class="fig-frame">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-3.10.png" alt="Gambar 3.10" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">🖥️</span><code>gambar-3.10.png</code></div>
+          <span class="zoom-hint">🔍 Perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 3.10</strong> Set-up alat uji lengkap</figcaption>
+      </figure>
+      <figure class="fig-frame">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-3.11.png" alt="Gambar 3.11" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">🛢️</span><code>gambar-3.11.png</code></div>
+          <span class="zoom-hint">🔍 Perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 3.11</strong> Sistem pasok gas N₂ &amp; CO₂</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 22a. DERIVASI FLUIDISASI — BILANGAN ARCHIMEDES -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab III" data-title="Derivasi Umf — Bilangan Archimedes">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab III &middot; Metodologi Penelitian &middot; Penurunan Rumus 1/4</div>
+    <h2 class="title">Menentukan U<sub>mf</sub>: Langkah 1 — Bilangan Archimedes</h2>
+    <p class="subtitle">Sebelum pengujian utama, dilakukan konfirmasi fluidisasi pada tiga kondisi temperatur (lingkungan, kalsinasi, karbonasi). Partikel diasumsikan bola sempurna dengan gas N₂ sebagai medium pengfluidisasi.</p>
+    <div class="grid grid-4 mt-8">
+      <div class="stat"><div class="num"><span data-count="187.5" data-decimals="1">0</span><small> µm</small></div><div class="label">d<sub>p</sub> diameter rata-rata partikel</div></div>
+      <div class="stat"><div class="num"><span data-count="2710" data-decimals="0">0</span></div><div class="label">ρ<sub>p</sub> densitas partikel (kg/m³)</div></div>
+      <div class="stat"><div class="num"><span data-count="9.81" data-decimals="2">0</span></div><div class="label">g percepatan gravitasi (m/s²)</div></div>
+      <div class="stat"><div class="num"><span data-count="0.00152" data-decimals="5">0</span></div><div class="label">A luas penampang tabung (m²)</div></div>
+    </div>
+    <div class="table-wrap mt-10">
+      <table class="data">
+        <thead><tr><th>Kondisi Operasi</th><th>Densitas gas ρ<sub>g</sub> (kg/m³)</th><th>Viskositas dinamis μ (N·s/m²)</th></tr></thead>
+        <tbody>
+          <tr><td>Lingkungan (30 °C)</td><td>1,127</td><td>0,000018</td></tr>
+          <tr><td>Kalsinasi (950 °C)</td><td>0,279</td><td>0,0000412</td></tr>
+          <tr><td>Karbonasi (650 °C)</td><td>0,370</td><td>0,0000353</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="eq-box mt-10">
+      <span class="eq-tag">2.8</span>
+      <span class="eq-body">$$Ar=\dfrac{\rho_g\,d_p^{3}\,(\rho_p-\rho_g)\,g}{\mu^{2}}$$</span>
+    </div>
+    <p class="eq-note">Bilangan Archimedes menyatakan rasio gaya gravitasi terhadap gaya viskos pada partikel tersuspensi — semakin tinggi temperatur, densitas &amp; viskositas gas berubah sehingga nilai Ar berbeda untuk tiap kondisi.</p>
+    <div class="grid grid-3 mt-8">
+      <div class="stat blue"><div class="num"><span data-count="609.31" data-decimals="2">0</span></div><div class="label">Ar — kondisi lingkungan</div></div>
+      <div class="stat blue"><div class="num"><span data-count="28.80" data-decimals="2">0</span></div><div class="label">Ar — kondisi kalsinasi</div></div>
+      <div class="stat blue"><div class="num"><span data-count="52.03" data-decimals="2">0</span></div><div class="label">Ar — kondisi karbonasi</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 22b. DERIVASI FLUIDISASI — KORELASI WEN-YU -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab III" data-title="Derivasi Umf — Korelasi Wen-Yu">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab III &middot; Metodologi Penelitian &middot; Penurunan Rumus 2/4</div>
+    <h2 class="title">Menentukan U<sub>mf</sub>: Langkah 2 — Korelasi Wen–Yu</h2>
+    <p class="subtitle">Nilai Ar pada setiap kondisi disubstitusikan ke korelasi empiris Wen &amp; Yu untuk memperoleh bilangan Reynolds pada keadaan fluidisasi minimum (Re<sub>p,mf</sub>).</p>
+    <div class="eq-box">
+      <span class="eq-tag">2.9</span>
+      <span class="eq-body">$$Ar = 1650\,Re_{p,mf} + 24{,}5\,Re_{p,mf}^{2}$$</span>
+    </div>
+    <p class="eq-note">Persamaan ini berbentuk kuadratik terhadap Re<sub>p,mf</sub>, sehingga perlu disusun ulang sebelum diselesaikan:</p>
+    <div class="eq-box">
+      <span class="eq-tag">3.4</span>
+      <span class="eq-body">$$24{,}5\,Re_{p,mf}^{2} + 1650\,Re_{p,mf} - Ar = 0$$</span>
+    </div>
+    <p class="eq-note">Diselesaikan dengan rumus kuadratik (akar positif, karena Re<sub>p,mf</sub> &gt; 0):</p>
+    <div class="eq-box">
+      <span class="eq-tag">3.5</span>
+      <span class="eq-body">$$Re_{p,mf}=\dfrac{-1650+\sqrt{1650^{2}+4(24{,}5)(Ar)}}{2(24{,}5)}$$</span>
+    </div>
+    <div class="grid grid-3 mt-10">
+      <div class="stat blue"><div class="num"><span data-count="0.3673" data-decimals="4">0</span></div><div class="label">Re<sub>p,mf</sub> — lingkungan (Ar=609,31)</div></div>
+      <div class="stat blue"><div class="num"><span data-count="0.01745" data-decimals="5">0</span></div><div class="label">Re<sub>p,mf</sub> — kalsinasi (Ar=28,80)</div></div>
+      <div class="stat blue"><div class="num"><span data-count="0.03152" data-decimals="5">0</span></div><div class="label">Re<sub>p,mf</sub> — karbonasi (Ar=52,03)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 22c. DERIVASI FLUIDISASI — Umf, Qmf, Qop -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab III" data-title="Derivasi Umf — Umf & Qmf">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab III &middot; Metodologi Penelitian &middot; Penurunan Rumus 3/4</div>
+    <h2 class="title">Menentukan U<sub>mf</sub>: Langkah 3 — dari Re<sub>p,mf</sub> ke U<sub>mf</sub> &amp; Q<sub>mf</sub></h2>
+    <p class="subtitle">Definisi bilangan Reynolds dibalik untuk mendapatkan kecepatan minimum fluidisasi, lalu dikonversi menjadi laju aliran volumetrik.</p>
+    <div class="flex col gap-12 mt-6">
+      <div class="eq-box"><span class="eq-tag">2.10</span><span class="eq-body">$$Re_{p,mf}=\dfrac{\rho_g\,U_{mf}\,d_p}{\mu}$$</span></div>
+      <div class="eq-box"><span class="eq-tag">3.9</span><span class="eq-body">$$U_{mf}=\dfrac{Re_{p,mf}\cdot\mu}{\rho_g\cdot d_p}$$</span></div>
+      <div class="eq-box"><span class="eq-tag">3.13</span><span class="eq-body">$$Q_{mf}=U_{mf}\times A\times 60\,000\ \ (\text{m}^3/\text{s} \to \text{L/menit})$$</span></div>
+    </div>
+    <div class="table-wrap mt-10">
+      <table class="data">
+        <thead><tr><th>Kondisi</th><th>Ar</th><th>Re<sub>p,mf</sub></th><th>U<sub>mf</sub> (m/s)</th><th>Q<sub>mf</sub> (L/min)</th></tr></thead>
+        <tbody>
+          <tr><td>Lingkungan</td><td>609,31</td><td>0,3673</td><td>0,03129</td><td>2,85</td></tr>
+          <tr><td>Kalsinasi</td><td>28,80</td><td>0,01745</td><td>0,01374</td><td>1,25</td></tr>
+          <tr><td>Karbonasi</td><td>52,03</td><td>0,03152</td><td>0,01604</td><td>1,46</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="eq-note">Rekapitulasi hasil kalkulasi (Tabel 3.6) — diperoleh dengan menyusuri Langkah 1 → 2 → 3 secara berurutan untuk masing-masing kondisi temperatur.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 24b. DERIVASI FLUIDISASI — Qop & VERIFIKASI VISUAL -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab III" data-title="Derivasi Umf — Penetapan Qop">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab III &middot; Metodologi Penelitian &middot; Penurunan Rumus 4/4</div>
+    <h2 class="title">Menentukan U<sub>mf</sub>: Langkah 4 — Penetapan Laju Alir Operasi</h2>
+    <p class="subtitle">Laju alir operasi ditetapkan dua kali lipat dari Q<sub>mf</sub> agar bed beralih dari kondisi minimum fluidisasi ke rezim <i>bubbling fluidization</i> yang kontak gas-padatannya lebih baik.</p>
+    <div class="eq-box mt-6"><span class="eq-tag">3.16</span><span class="eq-body">$$Q_{op}=2\times Q_{mf}$$</span></div>
+    <div class="grid grid-2 mt-10">
+      <div class="stat good"><div class="num"><span data-count="2.50" data-decimals="2">0</span><small> L/min</small></div><div class="label">Q<sub>op</sub> kalsinasi (2×U<sub>mf</sub>)</div></div>
+      <div class="stat good"><div class="num"><span data-count="2.92" data-decimals="2">0</span><small> L/min</small></div><div class="label">Q<sub>op</sub> karbonasi (2×U<sub>mf</sub>)</div></div>
+    </div>
+    <div class="fig-grid mt-10">
+      <figure class="fig-frame">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-3.12a.png" alt="Gambar 3.12a" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">💧</span><code>gambar-3.12a.png</code></div>
+          <span class="zoom-hint">🔍 Perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 3.12a</strong> Fluidisasi pada 1×U<sub>mf</sub></figcaption>
+      </figure>
+      <figure class="fig-frame">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-3.12b.png" alt="Gambar 3.12b" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">💧</span><code>gambar-3.12b.png</code></div>
+          <span class="zoom-hint">🔍 Perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 3.12b</strong> Fluidisasi pada 2×U<sub>mf</sub> (kondisi operasi)</figcaption>
+      </figure>
+    </div>
+    <div class="insight mt-10">
+      <span class="ic">⚙️</span>
+      <div class="body"><b class="lead">Keputusan Desain</b><p>Laju operasi dipilih <b>2×U<sub>mf</sub></b> agar bed memasuki rezim <i>bubbling fluidization</i> yang lebih homogen.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 23. PARAMETER OPERASI -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab III" data-title="Parameter Operasi Pengujian">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab III &middot; Metodologi Penelitian</div>
+    <h2 class="title">Parameter Tetap Uji Ulang Kalsinasi &amp; Karbonasi</h2>
+    <div class="table-wrap mt-14">
+      <table class="data">
+        <thead><tr><th>Parameter</th><th>Kalsinasi</th><th>Karbonasi</th></tr></thead>
+        <tbody>
+          <tr><td>Temperatur operasi</td><td>950 °C</td><td>650 °C</td></tr>
+          <tr><td>Waktu tahan reaksi</td><td>10 menit</td><td>15 menit</td></tr>
+          <tr><td>Jumlah siklus</td><td colspan="2" style="text-align:center">10 siklus</td></tr>
+          <tr><td>Komposisi gas</td><td>100% N₂</td><td>83,33% N₂ + 16,67% CO₂</td></tr>
+          <tr><td>Laju volumetrik total</td><td>2,98 L/menit</td><td>3,46 L/menit</td></tr>
+          <tr><td>Laju pemanasan</td><td colspan="2" style="text-align:center">10 °C/menit</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid grid-3 mt-16">
+      <div class="stat"><div class="num"><span data-count="30" data-decimals="0">0</span><small> g</small></div><div class="label">massa awal sampel / siklus</div></div>
+      <div class="stat"><div class="num"><span data-count="187.5" data-decimals="1">0</span><small> µm</small></div><div class="label">ukuran partikel (mesh 120)</div></div>
+      <div class="stat"><div class="num">2×U<small>mf</small></div><div class="label">laju alir operasi (awal bubbling)</div></div>
+    </div>
+    <p class="eq-note mt-8">Komposisi karbonasi 16,67% CO₂ dipilih agar mendekati kondisi gas buang industri semen yang mengandung CO₂, sejalan dengan studi CaL terdahulu pada batu kapur Indonesia.</p>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- 24. HASIL — OVERVIEW -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab IV" data-title="Hasil — Ringkasan Temuan">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab IV &middot; Hasil &amp; Pembahasan</div>
+    <h2 class="title">Ringkasan Temuan Utama</h2>
+    <div class="grid grid-4 mt-16">
+      <div class="stat bad"><div class="num"><span data-count="92.02" data-decimals="2">0</span>→<span data-count="38.75" data-decimals="2">0</span><small>%</small></div><div class="label">rata-rata konversi kalsinasi (siklus 1→10)</div></div>
+      <div class="stat bad"><div class="num"><span data-count="51.92" data-decimals="2">0</span>→<span data-count="16.60" data-decimals="2">0</span><small>%</small></div><div class="label">rata-rata konversi karbonasi (siklus 1→10)</div></div>
+      <div class="stat good"><div class="num">Bayah</div><div class="label">daya serap CO₂ tertinggi siklus ke-10 (0,1358 g/g)</div></div>
+      <div class="stat bad"><div class="num">Citeureup</div><div class="label">penurunan terbesar (−70,23%)</div></div>
+    </div>
+    <div class="insight mt-16">
+      <span class="ic">🔑</span>
+      <div class="body"><b class="lead">Insight Kunci</b><p>Seluruh 6 sumber batu kapur menunjukkan <b>pola degradasi serupa</b>: penurunan tajam pada siklus-siklus awal, kemudian melambat mendekati nilai residual. <span>Namun kecepatan &amp; besarnya penurunan berbeda nyata antar sumber — membuktikan karakteristik mineralogi awal berperan penting.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 25. HASIL — MASSA GABUNGAN (CHART) -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab IV" data-title="Perubahan Massa Selama Siklus">
+  <div class="slide-inner">
+    <div class="flex between" style="align-items:flex-start">
+      <div><div class="eyebrow">Bab IV &middot; Hasil &amp; Pembahasan &middot; Gambar 4.1</div>
+      <h2 class="title">Perubahan Massa Gabungan Kalsinasi–Karbonasi</h2></div>
+      <span class="chip-live mt-8"><span class="dotpulse"></span>Grafik Interaktif — Data Asli 6 Sampel</span>
+    </div>
+    <div class="card flat" style="padding:14px 16px">
+      <div class="chart-wrap tall">
+        <canvas id="chartMassa" data-chart="chartMassaGabungan"></canvas>
+        <button class="chart-zoom-btn" onclick="openChartPanel(this)" title="Perbesar grafik">⤢ Perbesar</button>
+      </div>
+    </div>
+    <div class="insight">
+      <span class="ic">📉</span>
+      <div class="body"><b class="lead">Cara Membaca Grafik</b><p>Penurunan massa = pelepasan CO₂ saat <b>kalsinasi</b>; kenaikan massa = penangkapan CO₂ saat <b>karbonasi</b>. <span>Selisih puncak-lembah yang menyempit seiring siklus menandakan degradasi daya serap sorben.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 26. HASIL — KONVERSI GABUNGAN (CHART) -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab IV" data-title="Konversi Kalsinasi-Karbonasi">
+  <div class="slide-inner">
+    <div class="flex between" style="align-items:flex-start">
+      <div><div class="eyebrow">Bab IV &middot; Hasil &amp; Pembahasan &middot; Gambar 4.2</div>
+      <h2 class="title">Konversi Gabungan Kalsinasi &amp; Karbonasi (10 Siklus)</h2></div>
+      <span class="chip-live mt-8"><span class="dotpulse"></span>Grafik Interaktif</span>
+    </div>
+    <div class="card flat" style="padding:14px 16px">
+      <div class="chart-wrap tall">
+        <canvas id="chartKonversi" data-chart="chartKonversiGabungan"></canvas>
+        <button class="chart-zoom-btn" onclick="openChartPanel(this)" title="Perbesar grafik">⤢ Perbesar</button>
+      </div>
+    </div>
+    <div class="insight">
+      <span class="ic">🧭</span>
+      <div class="body"><b class="lead">Insight Kunci</b><p>Penurunan konversi <b>karbonasi</b> jauh lebih tajam dibanding <b>kalsinasi</b> <span>→ tahap karbonasi menjadi <i>faktor pembatas</i> (rate-limiting step) dalam keseluruhan siklus Calcium Looping.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 27. HASIL — DAYA SERAP CO2 (CHART KUNCI) -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab IV" data-title="Daya Serap CO2 per Siklus">
+  <div class="slide-inner">
+    <div class="flex between" style="align-items:flex-start">
+      <div><div class="eyebrow">Bab IV &middot; Hasil &amp; Pembahasan &middot; Gambar 4.3 — Temuan Kunci</div>
+      <h2 class="title">Daya Serap CO₂ Enam Sumber Batu Kapur</h2></div>
+      <span class="chip-live mt-8"><span class="dotpulse"></span>Grafik Interaktif</span>
+    </div>
+    <div class="card flat" style="padding:14px 16px">
+      <div class="chart-wrap tall">
+        <canvas id="chartDaya" data-chart="chartDayaSerap"></canvas>
+        <button class="chart-zoom-btn" onclick="openChartPanel(this)" title="Perbesar grafik">⤢ Perbesar</button>
+      </div>
+    </div>
+    <div class="grid grid-3 mt-10">
+      <div class="stat good"><div class="num"><span data-count="0.2664" data-decimals="4">0</span></div><div class="label">daya serap tertinggi siklus 1 (Bayah, g/g)</div></div>
+      <div class="stat good"><div class="num"><span data-count="0.1358" data-decimals="4">0</span></div><div class="label">daya serap tertinggi siklus 10 (Bayah, g/g)</div></div>
+      <div class="stat bad"><div class="num"><span data-count="0.0643" data-decimals="4">0</span></div><div class="label">daya serap terendah siklus 10 (Citeureup, g/g)</div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- 28. HASIL — RATA-RATA (CHART) -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab IV" data-title="Rata-rata Konversi Seluruh Sampel">
+  <div class="slide-inner">
+    <div class="flex between" style="align-items:flex-start">
+      <div><div class="eyebrow">Bab IV &middot; Hasil &amp; Pembahasan &middot; Gambar 4.4</div>
+      <h2 class="title">Rata-rata Konversi Kalsinasi &amp; Karbonasi</h2></div>
+      <span class="chip-live mt-8"><span class="dotpulse"></span>Grafik Interaktif</span>
+    </div>
+    <div class="card flat" style="padding:14px 16px">
+      <div class="chart-wrap tall">
+        <canvas id="chartRata" data-chart="chartRataRata"></canvas>
+        <button class="chart-zoom-btn" onclick="openChartPanel(this)" title="Perbesar grafik">⤢ Perbesar</button>
+      </div>
+    </div>
+    <div class="insight">
+      <span class="ic">⏳</span>
+      <div class="body"><b class="lead">Insight Kunci</b><p>Penurunan paling tajam terjadi pada <b>3 siklus pertama</b>; setelahnya laju penurunan melambat secara konsisten untuk seluruh sampel <span>— konsisten dengan model degradasi Erans dkk. (2016) yang mendekati nilai asimtotik a<sub>∞</sub>.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 29. HASIL — RADAR PERBANDINGAN ANTAR SAMPEL (CHART BARU) -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab IV" data-title="Perbandingan Antar Sumber (Radar)">
+  <div class="slide-inner">
+    <div class="flex between" style="align-items:flex-start">
+      <div><div class="eyebrow">Bab IV &middot; Hasil &amp; Pembahasan &middot; Visualisasi Komparatif</div>
+      <h2 class="title">Perbandingan Kinerja Antar Sumber Batu Kapur</h2></div>
+      <span class="chip-live mt-8"><span class="dotpulse"></span>Grafik Radar</span>
+    </div>
+    <p class="subtitle">Overlay siklus 1 (teal) vs siklus 10 (amber) pada satu tampilan — semakin besar selisih luas antar dua poligon, semakin besar degradasi sumber batu kapur tersebut.</p>
+    <div class="card flat" style="padding:16px; max-width:520px; margin:0 auto; width:100%">
+      <div class="chart-wrap" style="height:420px;">
+        <canvas id="chartRadar" data-chart="chartRadar"></canvas>
+        <button class="chart-zoom-btn" onclick="openChartPanel(this)" title="Perbesar grafik">⤢ Perbesar</button>
+      </div>
+    </div>
+    <div class="insight">
+      <span class="ic">🏆</span>
+      <div class="body"><b class="lead">Insight Kunci</b><p><b style="color:var(--accent2)">Bayah</b> mempertahankan poligon paling "gemuk" pada siklus 10 — kestabilan siklus terbaik. <span><b style="color:var(--accent3)">Citeureup</b> menyusut paling drastis, menandakan sorben paling rentan sintering di antara 6 sumber.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 30. HASIL — TABEL 4.8 PENURUNAN (CHART) -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab IV" data-title="Penurunan Daya Serap — Grafik">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab IV &middot; Hasil &amp; Pembahasan &middot; Tabel 4.8 (1/2)</div>
+    <h2 class="title">Penurunan Daya Serap CO₂: Siklus 1 → Siklus 10</h2>
+    <div class="grid grid-2 mt-10">
+      <div class="card flat" style="padding:14px 16px">
+        <h4>Daya Serap Absolut</h4>
+        <div class="chart-wrap">
+          <canvas id="chartPenurunan" data-chart="chartPenurunan"></canvas>
+          <button class="chart-zoom-btn" onclick="openChartPanel(this)" title="Perbesar grafik">⤢ Perbesar</button>
+        </div>
+      </div>
+      <div class="card flat" style="padding:14px 16px">
+        <h4>Persentase Penurunan</h4>
+        <div class="chart-wrap">
+          <canvas id="chartPersen" data-chart="chartPersenPenurunan"></canvas>
+          <button class="chart-zoom-btn" onclick="openChartPanel(this)" title="Perbesar grafik">⤢ Perbesar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 30b. HASIL — TABEL 4.8 PENURUNAN (TABEL PENUH) -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab IV" data-title="Penurunan Daya Serap — Tabel">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab IV &middot; Hasil &amp; Pembahasan &middot; Tabel 4.8 (2/2)</div>
+    <h2 class="title">Tabel Ringkasan Penurunan Daya Serap CO₂</h2>
+    <p class="subtitle">Rekapitulasi lengkap daya serap siklus pertama vs siklus ke-10 beserta persentase penurunan dan konversi karbonasi akhir untuk keenam sumber batu kapur.</p>
+    <div class="table-wrap mt-12" style="font-size:1.06em">
+      <table class="data">
+        <thead><tr><th>Sumber</th><th>Siklus 1 (g/g)</th><th>Siklus 10 (g/g)</th><th>Penurunan (%)</th><th>Konversi Karbonasi S10 (%)</th></tr></thead>
+        <tbody id="tabelPenurunanBody"></tbody>
+      </table>
+    </div>
+    <div class="insight mt-12">
+      <span class="ic">📌</span>
+      <div class="body"><b class="lead">Insight Kunci</b><p>Bayah, Cilacap &amp; Narogong menahan penurunan <b style="color:var(--accent)">di bawah 49%</b>, sedangkan Citeureup &amp; Padang menurun <b style="color:var(--accent3)">lebih dari 65%</b> — rentang variasi yang lebar antar sumber batu kapur.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 31. HASIL — XRD -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab IV" data-title="Karakterisasi XRD">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab IV &middot; Hasil &amp; Pembahasan &middot; XRD</div>
+    <h2 class="title">Karakterisasi X-Ray Diffraction (XRD)</h2>
+    <div class="fig-grid mt-10">
+      <figure class="fig-frame">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-4.5.png" alt="Gambar 4.5" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">🟫</span><code>gambar-4.5.png</code></div>
+          <span class="zoom-hint">🔍 Perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 4.5</strong> XRD batu kapur mentah (6 sumber) — dominan fasa Kalsit (CaCO₃)</figcaption>
+      </figure>
+      <figure class="fig-frame">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-4.6.png" alt="Gambar 4.6" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">🟦</span><code>gambar-4.6.png</code></div>
+          <span class="zoom-hint">🔍 Perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 4.6</strong> XRD setelah kalsinasi &amp; karbonasi siklus 1 — terbentuk CaO &amp; CaCO₃</figcaption>
+      </figure>
+      <figure class="fig-frame">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-4.7.png" alt="Gambar 4.7" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">🟧</span><code>gambar-4.7.png</code></div>
+          <span class="zoom-hint">🔍 Perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 4.7</strong> XRD kalsinasi siklus ke-10 — sisa fasa karbonat terdeteksi</figcaption>
+      </figure>
+      <figure class="fig-frame">
+        <div class="fig-img-wrap">
+          <img src="assets/images/gambar-4.8.png" alt="Gambar 4.8" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">🟥</span><code>gambar-4.8.png</code></div>
+          <span class="zoom-hint">🔍 Perbesar</span>
+        </div>
+        <figcaption><strong>Gambar 4.8</strong> XRD karbonasi siklus ke-10 — sisa fasa CaO/Ca(OH)₂</figcaption>
+      </figure>
+    </div>
+    <p class="eq-note mt-6">Keterangan label: <b>C</b>=Kalsit (CaCO₃) &middot; <b>L</b>=Lime (CaO) &middot; <b>P/H</b>=Portlandite/Hydrated lime (Ca(OH)₂) &middot; <b>Q</b>=Quartz (SiO₂) &middot; <b>A</b>=Aragonit &middot; <b>K</b>=Kaolinit</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 32. HASIL — SEM -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab IV" data-title="Analisis Mikroskopis SEM">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab IV &middot; Hasil &amp; Pembahasan &middot; Tabel 4.9</div>
+    <h2 class="title">Analisis Mikroskopis SEM — Perubahan Morfologi</h2>
+    <div class="fig-grid cols-5 mt-10">
+      <figure class="fig-frame">
+        <div class="fig-img-wrap">
+          <img src="assets/images/tabel-4.9-raw.png" alt="SEM Raw" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">🪨</span><code>tabel-4.9-raw.png</code></div>
+          <span class="zoom-hint">🔍</span>
+        </div>
+        <figcaption><strong>Raw</strong> material</figcaption>
+      </figure>
+      <figure class="fig-frame">
+        <div class="fig-img-wrap">
+          <img src="assets/images/tabel-4.9-kalsinasi-1.png" alt="SEM Kalsinasi 1" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">🔥</span><code>tabel-4.9-kalsinasi-1.png</code></div>
+          <span class="zoom-hint">🔍</span>
+        </div>
+        <figcaption><strong>Kalsinasi</strong> siklus 1</figcaption>
+      </figure>
+      <figure class="fig-frame">
+        <div class="fig-img-wrap">
+          <img src="assets/images/tabel-4.9-karbonasi-1.png" alt="SEM Karbonasi 1" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">💠</span><code>tabel-4.9-karbonasi-1.png</code></div>
+          <span class="zoom-hint">🔍</span>
+        </div>
+        <figcaption><strong>Karbonasi</strong> siklus 1</figcaption>
+      </figure>
+      <figure class="fig-frame">
+        <div class="fig-img-wrap">
+          <img src="assets/images/tabel-4.9-kalsinasi-10.png" alt="SEM Kalsinasi 10" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">🔥</span><code>tabel-4.9-kalsinasi-10.png</code></div>
+          <span class="zoom-hint">🔍</span>
+        </div>
+        <figcaption><strong>Kalsinasi</strong> siklus 10</figcaption>
+      </figure>
+      <figure class="fig-frame">
+        <div class="fig-img-wrap">
+          <img src="assets/images/tabel-4.9-karbonasi-10.png" alt="SEM Karbonasi 10" onerror="imgFallback(this)" onclick="openLightbox(this)" style="cursor:zoom-in">
+          <div class="fig-placeholder"><span class="ico">💠</span><code>tabel-4.9-karbonasi-10.png</code></div>
+          <span class="zoom-hint">🔍</span>
+        </div>
+        <figcaption><strong>Karbonasi</strong> siklus 10</figcaption>
+      </figure>
+    </div>
+    <div class="insight mt-10">
+      <span class="ic">🧫</span>
+      <div class="body"><b class="lead">Insight Kunci</b><p>Siklus awal: permukaan lebih <b style="color:#fff">terbuka &amp; berpori</b>. Siklus ke-10: permukaan <b style="color:var(--accent3)">kasar, padat, dan teraglomerasi</b> <span>— indikasi <i>sintering</i> yang mengurangi luas permukaan aktif &amp; menghambat difusi CO₂.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 33. HASIL — EDS -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab IV" data-title="Analisis EDS">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab IV &middot; Hasil &amp; Pembahasan &middot; Tabel 4.10 &amp; 4.11</div>
+    <h2 class="title">Analisis Energy Dispersive Spectroscopy (EDS) — Padang</h2>
+    <div class="grid grid-2 mt-10">
+      <div class="card flat" style="padding:14px 16px">
+        <h4>Kalsinasi: Raw → Akhir</h4>
+        <div class="chart-wrap short">
+          <canvas id="chartEDS1" data-chart="chartEDSKalsinasi"></canvas>
+          <button class="chart-zoom-btn" onclick="openChartPanel(this)" title="Perbesar grafik">⤢ Perbesar</button>
+        </div>
+      </div>
+      <div class="card flat" style="padding:14px 16px">
+        <h4>Karbonasi: Siklus 1, 5, 10</h4>
+        <div class="chart-wrap short">
+          <canvas id="chartEDS2" data-chart="chartEDSKarbonasi"></canvas>
+          <button class="chart-zoom-btn" onclick="openChartPanel(this)" title="Perbesar grafik">⤢ Perbesar</button>
+        </div>
+      </div>
+    </div>
+    <div class="insight mt-8">
+      <span class="ic">🧪</span>
+      <div class="body"><b class="lead">Insight Kunci</b><p>Kandungan karbon (C) turun drastis setelah kalsinasi (19,02%→2,46%) — konfirmasi pelepasan CO₂. <span>Pada karbonasi, kandungan C kembali naik namun terus menurun dari siklus 1→10 (13,14%→9,55%), menegaskan degradasi kapasitas serap.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 34. PEMBAHASAN — MEKANISME -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab IV" data-title="Mekanisme Penurunan Kinerja">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab IV &middot; Hasil &amp; Pembahasan</div>
+    <h2 class="title">Mekanisme Penurunan Kinerja Sorben</h2>
+    <div class="grid grid-4 mt-16">
+      <div class="card"><h3>🔥 Sintering</h3><p>Pemanasan berulang pada 950 °C menyebabkan pertumbuhan butir &amp; penyempitan pori.</p></div>
+      <div class="card"><h3>🧱 Lapisan Produk</h3><p>Lapisan CaCO₃ yang menebal (20–50 nm) menghambat difusi CO₂ ke inti partikel.</p></div>
+      <div class="card"><h3>🌀 Aglomerasi</h3><p>Partikel kecil &amp; berpori bergabung menjadi aglomerat — luas permukaan aktif berkurang.</p></div>
+      <div class="card"><h3>🧪 Hambatan Difusi</h3><p>Reaksi bergeser dari kontrol kinetik cepat → kontrol difusi lambat seiring siklus.</p></div>
+    </div>
+    <div class="insight mt-16">
+      <span class="ic">🧬</span>
+      <div class="body"><b class="lead">Faktor Karakteristik Material</b><p>Bayah, Cilacap, &amp; Narogong menunjukkan kestabilan siklus lebih baik <span>— diduga terkait kandungan CaCO₃, fasa minor, dan struktur pori awal yang menghambat sintering dibandingkan Padang &amp; Citeureup.</span></p></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- 35. KESIMPULAN -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab V" data-title="Kesimpulan">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab V &middot; Kesimpulan dan Saran</div>
+    <h2 class="title">Kesimpulan</h2>
+    <ul class="bullet num mt-14" style="font-size:.96rem; max-width:1000px">
+      <li>Seluruh sampel dapat menjalani reaksi CaL, tetapi efektivitas menurun: konversi kalsinasi 92,02%→38,75%, konversi karbonasi 51,92%→16,60% (siklus 1→10).</li>
+      <li>Tingkat kestabilan berbeda antar sampel — <b style="color:var(--accent)">Bayah, Cilacap, Narogong, Tuban</b> relatif lebih stabil dibanding <b style="color:var(--accent3)">Padang &amp; Citeureup</b>.</li>
+      <li>Penurunan kinerja paling besar terjadi pada siklus-siklus awal, kemudian melambat pada siklus berikutnya, mendekati pola model degradasi semi-empiris Erans dkk.</li>
+      <li>XRD mengonfirmasi reaksi fasa CaCO₃⇌CaO berlangsung namun tidak sempurna pada siklus ke-10 (sisa karbonat/CaO/Ca(OH)₂ masih terdeteksi).</li>
+      <li>SEM menunjukkan perubahan morfologi: dari berpori-terbuka (siklus awal) → kasar, padat, teraglomerasi (siklus 10) akibat sintering.</li>
+      <li>EDS pada sampel Padang mendukung terjadinya pelepasan &amp; penangkapan CO₂, dengan kapasitas serap yang terus menurun dari siklus 1 ke siklus 10.</li>
+      <li>Efektivitas CaL ditentukan tidak hanya oleh kapasitas serap awal, tetapi juga kestabilan material terhadap siklus termal berulang — kandungan CaCO₃, fasa minor, dan struktur pori awal menjadi faktor penentu.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 36. SARAN -->
+<!-- ============================================================ -->
+<section class="slide" data-section="Bab V" data-title="Saran">
+  <div class="slide-inner">
+    <div class="eyebrow">Bab V &middot; Kesimpulan dan Saran</div>
+    <h2 class="title">Saran untuk Penelitian Selanjutnya</h2>
+    <div class="grid grid-3 mt-16">
+      <div class="card"><h3>🔁 Siklus Lebih Banyak</h3><p>Uji &gt;10 siklus untuk mengamati kapasitas residu sorben secara lebih jelas dan menentukan titik stabilisasi a<sub>∞</sub>.</p></div>
+      <div class="card"><h3>📊 Replikasi Sampel</h3><p>Pengulangan pengujian per sumber agar hasil representatif &amp; dapat dianalisis statistik (rata-rata &amp; deviasi).</p></div>
+      <div class="card"><h3>🧫 Karakterisasi Lanjutan</h3><p>BET surface area, porositas, distribusi ukuran pori, dan ukuran kristalit untuk kuantifikasi sintering.</p></div>
+      <div class="card"><h3>🔬 Titik Sampling Lebih Banyak</h3><p>XRD/SEM/EDS pada lebih banyak siklus &amp; lebih dari satu sumber batu kapur agar perbandingan lebih menyeluruh.</p></div>
+      <div class="card"><h3>🧊 Kontrol Penyimpanan</h3><p>Wadah kedap udara/desikator untuk mencegah hidrasi-rekarbonasi pasca-kalsinasi yang mengganggu akurasi data.</p></div>
+      <div class="card"><h3>🏭 Kajian Skala Industri</h3><p>Integrasi dengan produksi semen, kebutuhan energi, dan potensi sorben bekas sebagai bahan baku klinker.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 38. CLOSING -->
+<!-- ============================================================ -->
+<section class="slide closing" data-section="Penutup" data-title="Terima Kasih">
+  <div class="slide-inner center">
+    <div class="kicker">Sidang Tugas Sarjana</div>
+    <h1>Terima Kasih</h1>
+    <p class="subtitle" style="max-width:660px; margin:0 auto">Studi Efektivitas Keterulangan Siklus Calcium Looping terhadap Penyerapan CO₂ pada Berbagai Sumber Batu Kapur di Indonesia</p>
+    <div class="pembimbing mt-16">Fawwaz Athar Suandhito &middot; 13122087 &middot; Teknik Mesin ITB</div>
+    <div class="pill-list mt-16" style="justify-content:center">
+      <span class="tag">Pertanyaan &amp; Diskusi</span>
+    </div>
+  </div>
+</section>
+
+</div><!-- /.deck -->
+
+<!-- ===================== Bottom navigation bar ===================== -->
+<div class="bottom-bar">
+  <div class="nav-controls">
+    <button class="nav-btn" id="btnPrev" title="Sebelumnya (←)">‹</button>
+    <span class="counter" id="slideCounter">01 / 01</span>
+    <button class="nav-btn" id="btnNext" title="Berikutnya (→)">›</button>
+  </div>
+  <div class="util-controls">
+    <button class="util-btn" id="btnMute">🔊 Suara (S)</button>
+    <button class="util-btn" id="btnMenu">☰ Daftar Slide (M)</button>
+    <button class="util-btn" id="btnFullscreen">⛶ Fullscreen (F)</button>
+  </div>
+</div>
+
+<!-- ===================== TOC overlay ===================== -->
+<div class="toc-overlay" id="tocOverlay">
+  <div class="toc-panel">
+    <div class="toc-panel-head">
+      <h3>Daftar Slide</h3>
+      <button class="util-btn" id="btnTocClose">Tutup ✕</button>
+    </div>
+    <ul class="toc-list" id="tocList"></ul>
+  </div>
+</div>
+
+<!-- ===================== Lightbox (zoom gambar) ===================== -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">✕</button>
+  <div class="lightbox-inner">
+    <img id="lightboxImg" src="" alt="Pratinjau gambar">
+    <div class="lightbox-cap" id="lightboxCap"></div>
+  </div>
+  <div class="lightbox-hint">Klik di luar gambar atau tekan <b>Esc</b> untuk menutup</div>
+</div>
+
+<!-- ===================== Panel Sliding (perbesar grafik) ===================== -->
+<div class="chart-panel-overlay" id="chartPanelOverlay">
+  <div class="chart-panel" id="chartPanel">
+    <div class="chart-panel-handle"></div>
+    <div class="chart-panel-head">
+      <h3 id="chartPanelTitle">Grafik</h3>
+      <button class="chart-panel-close" id="chartPanelClose">✕ Tutup</button>
+    </div>
+    <div class="chart-panel-body">
+      <canvas id="chartPanelCanvas"></canvas>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/charts.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const tbody = document.getElementById("tabelPenurunanBody");
+    if (tbody) {
+      PENURUNAN_DAYA_SERAP.forEach(d => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${d.sampel}</td><td>${d.s1.toFixed(4)}</td><td>${d.s10.toFixed(4)}</td>
+                         <td style="color:${d.persen>60?'#fb7185':'#f5b942'}">−${d.persen.toFixed(2)}%</td><td>${d.konv10.toFixed(2)}%</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+  });
+</script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

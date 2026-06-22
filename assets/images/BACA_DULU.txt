@@ -1,0 +1,68 @@
+DAFTAR FILE GAMBAR YANG DIBUTUHKAN
+====================================
+Taruh file gambar di folder ini (assets/images/) dengan NAMA FILE PERSIS seperti
+di bawah ini (huruf kecil semua, format .png — boleh diganti .jpg, tapi kalau
+.jpg ubah juga ekstensi di index.html pada atribut src masing-masing <img>).
+
+Jika file belum ada, slide akan otomatis menampilkan kotak placeholder
+bertuliskan nama file yang dibutuhkan — jadi tidak akan error, tinggal drop
+file gambar dengan nama yang sama untuk menggantikannya.
+
+--- LOGO & FOTO (Slide Sampul) -------------------------------------------
+logo-itb.png            -> Logo Ganesha ITB (bentuk lingkaran/transparan disarankan)
+foto.png                -> Foto diri penulis (akan ditampilkan bundar, ~118x118px).
+                           Disarankan foto rasio persegi (1:1) close-up wajah/setengah
+                           badan agar tidak terpotong aneh saat di-crop melingkar.
+
+--- BAB I — PENDAHULUAN --------------------------------------------------
+gambar-1.1.png          -> Kontribusi emisi CO2 pada alur produksi semen (Hills dkk., 2016)
+gambar-1.2.png          -> Skema proses Calcium Looping post-combustion (Mantripragada dkk., 2014)
+
+--- BAB II — TINJAUAN PUSTAKA --------------------------------------------
+gambar-2.1.png          -> Alur proses produksi semen
+gambar-2.2.png          -> Diagram skematik sumber emisi CO2 produksi semen
+gambar-2.3.png          -> Diagram blok siklus kalsium (post-combustion)
+gambar-2.4.png          -> Tekanan parsial CO2 vs temperatur CaO/CaCO3
+gambar-2.5.png          -> Ilustrasi konversi sorben tahap karbonasi
+gambar-2.6.png          -> Kapasitas serap sorben CaO 50 siklus
+gambar-2.7.png          -> Klasifikasi bubuk Geldart
+gambar-2.8.png          -> Pola aliran fluidized beds gas-solid
+gambar-2.9.png          -> Grafik XRD amorphous vs crystalline
+
+--- BAB III — METODOLOGI PENELITIAN --------------------------------------
+gambar-3.1.png          -> Diagram alir rencana penelitian
+gambar-3.2.png          -> Raw material batu kapur (6 sumber)
+gambar-3.3.png          -> Sieve shaker
+gambar-3.4.png          -> Skema reaktor untuk pengujian
+gambar-3.5.png          -> Tabung reaktor
+gambar-3.6.png          -> Quartz frits
+gambar-3.7.png          -> Flowmeter
+gambar-3.8.png          -> Peralatan kalibrasi flowmeter
+gambar-3.9.png          -> Timbangan digital
+gambar-3.10.png         -> Set-up alat uji
+gambar-3.11.png         -> Sistem pasok gas (N2 dan CO2)
+gambar-3.12a.png        -> Dokumentasi fluidisasi pada 1×Umf
+gambar-3.12b.png        -> Dokumentasi fluidisasi pada 2×Umf
+
+--- BAB IV — HASIL DAN PEMBAHASAN (XRD) -----------------------------------
+gambar-4.5.png          -> Pola XRD batu kapur mentah (6 sumber)
+gambar-4.6.png          -> Pola XRD setelah kalsinasi & karbonasi siklus 1
+gambar-4.7.png          -> Pola XRD kalsinasi siklus ke-10
+gambar-4.8.png          -> Pola XRD karbonasi siklus ke-10
+
+--- BAB IV — HASIL DAN PEMBAHASAN (SEM / Tabel 4.9) -----------------------
+tabel-4.9-raw.png            -> SEM batu kapur mentah (raw)
+tabel-4.9-kalsinasi-1.png    -> SEM kalsinasi siklus 1
+tabel-4.9-karbonasi-1.png    -> SEM karbonasi siklus 1
+tabel-4.9-kalsinasi-10.png   -> SEM kalsinasi siklus 10
+tabel-4.9-karbonasi-10.png   -> SEM karbonasi siklus 10
+
+CATATAN
+====================================
+- Grafik pada Gambar 4.1, 4.2, 4.3, dan 4.4 TIDAK PERLU gambar — sudah
+  digambar ulang otomatis sebagai grafik interaktif (Chart.js) langsung dari
+  data Tabel 4.2–4.8 di file assets/js/data.js. Jika ingin mengubah data,
+  edit angka di file tersebut.
+- Resolusi disarankan minimal 1000px lebar agar tidak pecah saat di-zoom
+  proyektor sidang.
+- Nama file harus PERSIS sama (case-sensitive di beberapa sistem/hosting).
